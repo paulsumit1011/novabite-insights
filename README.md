@@ -1,25 +1,53 @@
-# Revmind Labs AI — Fresher Full-Stack Assignment 2026
+# NovaBite Insights — RevMind AI Assignment
 
-Welcome to the Revmind Labs AI take-home assignment for the Fresher Full-Stack Engineer role.
+A conversational business intelligence tool for NovaBite Consumer Goods.
 
-Please read the full assignment brief here:
+## Tech Stack
+- **Backend:** Node.js, Express, SQLite (better-sqlite3)
+- **Frontend:** React (Vite), Recharts, React Router
+- **AI:** OpenAI GPT-4o Mini
 
-👉 [ASSIGNMENT.md](./ASSIGNMENT.md)
+## How to Run Locally
 
-The dataset is available here:
+### Prerequisites
+- Node.js 18+
+- An OpenAI API key
 
-👉 [`data/novabite_sales_data.csv`](./data/novabite_sales_data.csv)
+### 1. Clone the repo
+git clone https://github.com/YOUR_USERNAME/novabite-insights.git
+cd novabite-insights
 
-## How to Start
+### 2. Backend setup
+cd backend
+cp ../.env.example .env
+# Add your OPENAI_API_KEY to .env
+npm install
+node seed.js
+npm run dev
 
-Click **Use this template** to create your own repository under your GitHub account.
+### 3. Frontend setup (new terminal)
+cd frontend
+npm install
+npm run dev
 
-You are expected to build the solution in your own repository and submit your completed GitHub repository link through the Google Form mentioned in the assignment brief.
+### 4. Open
+- Frontend: http://localhost:5174/
+- Backend: http://localhost:3001
 
-## Important Notes
+## LLM Used
+OpenAI GPT-4o Mini — cost-effective, fast, and accurate for structured data Q&A.
 
-- Do not raise a pull request to this repository.
-- Do not request access to the Revmind Labs GitHub organization.
-- Commit and push your work incrementally.
-- Your final repository should be public and accessible for review.
-- Submissions must be made only through the Google Form.
+## Prompt Design
+The /api/chat endpoint runs SQL aggregations (by region, channel, category, product,
+sales rep, quarter) and injects the results as context into the prompt. The model
+is instructed to answer using only the provided data, preventing hallucination.
+
+## What I'd Improve With More Time
+- Streaming LLM responses (typewriter effect)
+- Unit tests on backend routes
+- Dashboard filters by date range and region
+- Revenue breakdown chart by category
+
+## Tradeoffs
+- SQLite over PostgreSQL: sufficient for 1,000 rows, no infrastructure needed
+- Static aggregated context in chat: fast and reliable, slightly less granular
